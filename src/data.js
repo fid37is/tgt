@@ -29,10 +29,27 @@ export const discounts = [
  { name:'Early booking', value:'5% off tours', text:'Book a tour at least 60 days before departure.' },
  { name:'Bundle', value:'5% off our fee', text:'Book three or more services in one trip, such as flights, hotel and car hire.' },
  { name:'Returning client', value:'3% off our fee', text:'Applies from your second trip with us.' }]
-export const reviews = [
- { n:'Customer name', c:'Lagos', t:'Replace with a real client review before launch.' },
- { n:'Customer name', c:'Accra', t:'Replace with a real client review before launch.' },
- { n:'Customer name', c:'Nairobi', t:'Replace with a real client review before launch.' }]
+// Real client reviews only. Add entries like { n:'Ada O.', c:'Lagos', t:'What the client said.' }.
+// The "What clients say" section appears on the home page only once this list has entries.
+export const reviews = []
+
+// Business details. Anything left empty ('') is simply not shown on the site, so fill in only what is true and verifiable.
+export const business = {
+  name: 'Travel Groups and Tours',
+  legalName: '',      // registered company name, if different from the trading name
+  regNumber: '',      // company registration number
+  regPlace: '',       // where it is registered, e.g. 'Registered in Nigeria'
+  licence: '',        // travel licence, IATA or trade-association membership, if you hold one
+  taxId: '',          // tax / VAT number, if you want it shown
+  email: 'eileen@travelgroups.tours',
+  phone: '',          // e.g. '+234 800 000 0000'
+  whatsapp: '',       // e.g. '+234 800 000 0000'
+  hours: '',          // e.g. 'Mon to Fri, 9am to 5pm WAT'
+  response: 'We aim to send written options within 48 hours of your request.',
+  street: '', city: '', state: '', zip: '', country: ''
+}
+// Optional: one clear sentence on your service fee if a client cancels, shown on the cancellation policy page.
+export const policy = { feeRule: '' }
 export const faqs = [
  { q:'Do you hire the car, or do I?', a:'We arrange it on your behalf. We compare local providers, confirm the terms, make the booking and send you the confirmation. You collect the car at your destination.' },
  { q:'When do I see your fee?', a:'Your written quote shows our fee and the provider costs before you confirm or pay anything.' },
@@ -41,10 +58,11 @@ export const faqs = [
  { q:'Do you move goods between countries?', a:'Yes. We collect, ship and deliver parcels and cargo. Pricing depends on route and weight, and some items are restricted by customs, so tell us what you are sending.' },
  { q:'Can you get cinema and concert tickets?', a:'Yes, for events in the city you are visiting, subject to availability.' },
  { q:'Do you offer discounts?', a:'Yes: group, early booking, bundle and returning client discounts. See the Discounts page for the terms.' },
- { q:'What if my plans change?', a:'Tell us as soon as you can. What can be changed or refunded depends on each provider’s terms, and we will explain your options.' },
- { q:'Can I create an account?', a:'Accounts are opening soon. For now, use the Register or Log in page to send us a message and schedule a call.' }]
-export const brand = { logo:'/icon.svg', showName:true }
-export const office = { email:'eileen@travelgroups.tours', street:'00 Street Name', city:'City', state:'State / Region', zip:'000000', country:'Country' }
+ { q:'What is your cancellation and refund policy?', a:'What can be changed or refunded depends on each provider’s terms. We show those terms in your written quote before you pay, and we explain your options whenever you need a change. The full details are on our Cancellation and refund policy page.' },
+ { q:'What if my plans change?', a:'Tell us as soon as you can. We check the provider’s terms, tell you in writing what can be changed or refunded and what it costs, and act only after you confirm.' },
+ { q:'How do I reach support?', a:'Use the Contact page or email us. We aim to send written options within 48 hours of your request, and we stay reachable while you travel.' },
+ { q:'Do I need an account to book?', a:'No. Online accounts are not open yet, and you do not need one. Send your trip details on the Contact page and we reply by email with written options. To hear when accounts open, use the Register page.' }]
+export const brand = { logo:'/logo-on-light.svg', showName:true }
 export const feeBy = {
   tours: 'From 7% on the full trip (Journey), or from 6% for five or more travellers (Group).',
   hotels: 'Service fee from 5% on a single booking (Planning).',
@@ -52,3 +70,32 @@ export const feeBy = {
   cars: 'Service fee from 5% on a single booking (Planning). Provider costs are shown in your written quote.',
   courier: courierNote,
   tickets: 'Service fee from 5% on a single booking (Planning), subject to availability.' }
+
+// Why book through us: [topic, booking it yourself, booking with us]
+export const compare = [
+  ['Finding options', 'You search each airline, hotel and car company yourself and compare tab by tab.', 'We compare providers for you and send written options within 48 hours.'],
+  ['Who you deal with', 'A different support line for every booking.', 'One point of contact for the whole trip.'],
+  ['What it costs', 'Fees and extras can appear at different steps.', 'Our fee and the provider costs are in one written quote before you pay.'],
+  ['More than one service', 'Separate bookings with separate rules and deadlines.', 'Tour, stay, flights, car hire, courier and tickets planned together. Bundles can lower our fee.'],
+  ['More than one country', 'You learn each country’s providers and rules yourself.', 'We compare local providers in the countries we cover.'],
+  ['When plans change', 'You contact each provider and rebook each part.', 'We check each provider’s terms, explain your options in writing and handle the change once you confirm.'],
+  ['While you travel', 'You wait on hold with whoever holds the booking.', 'We stay reachable and help if plans change.']]
+export const bookDirect = 'Booking one flight or hotel you already know? Booking direct is usually simpler. We add the most when a trip has several parts, several countries or a group, when the destination is new to you, or when you want one team answering for the whole trip.'
+
+// Services we arrange in each destination. A text value means we arrange it there (the text is the detail shown).
+// 'ask' means on request. Flights, car hire and courier are shown as available everywhere unless you override them here.
+// These were drafted from the country descriptions above, so check each line against what you really offer.
+export const coverage = {
+  'united-states': { tours:'National park tours', hotels:'City trips and business stays', tickets:'ask' },
+  'canada': { tours:'Rocky Mountain tours', hotels:'Toronto and Vancouver', tickets:'ask' },
+  'united-kingdom': { tours:'ask', hotels:'London stays and city breaks', tickets:'Theatre and concert tickets' },
+  'france': { tours:'Group tours', hotels:'Paris and the Riviera', tickets:'ask' },
+  'turkey': { tours:'Cappadocia tours', hotels:'Istanbul', tickets:'ask' },
+  'united-arab-emirates': { tours:'ask', hotels:'Dubai and Abu Dhabi', tickets:'Events', flights:'Easy flight connections' },
+  'egypt': { tours:'Cairo and Giza tours, Nile cruises', hotels:'Red Sea breaks', tickets:'ask' },
+  'morocco': { tours:'Marrakech and Fes city tours, Sahara trips', hotels:'ask', tickets:'ask' },
+  'south-africa': { tours:'Wine routes and safari trips', hotels:'Cape Town and Johannesburg', tickets:'ask' },
+  'kenya': { tours:'Safari tours and coastal holidays', hotels:'Nairobi', tickets:'ask' },
+  'ghana': { tours:'Coastal heritage trips', hotels:'Accra city breaks', tickets:'Festival travel' },
+  'nigeria': { tours:'Leisure trips in Calabar and beyond', hotels:'Lagos business stays and Calabar', tickets:'Music and film events' }
+}

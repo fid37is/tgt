@@ -5,7 +5,7 @@ export default defineConfig(({ isSsrBuild }) => ({
   build: { copyPublicDir: !isSsrBuild },
   plugins: [react(), !isSsrBuild && VitePWA({
     registerType: 'autoUpdate',
-    includeAssets: ['apple-touch-icon.png', 'icon.svg'],
+    includeAssets: ['apple-touch-icon.png', 'icon.svg', 'logo-on-light.svg', 'logo-on-dark.svg'],
     manifest: {
       name: 'Travel Groups and Tours', short_name: 'TG Tours',
       description: 'Tours, hotels, flights, car hire, courier and tickets across countries.',
